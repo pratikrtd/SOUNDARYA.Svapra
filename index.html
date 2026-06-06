@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soundarya Beauty Academy</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#fff;
+    color:#111;
+}
+
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.login-box{
+    width:100%;
+    max-width:400px;
+}
+
+.logo{
+    text-align:center;
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.logo span{
+    display:block;
+    font-size:13px;
+    color:#777;
+    margin-top:8px;
+    font-weight:400;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:30px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#000;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    background:#000;
+    color:#fff;
+    cursor:pointer;
+    font-size:15px;
+}
+
+#dashboard{
+    display:none;
+}
+
+header{
+    padding:20px;
+    border-bottom:1px solid #eee;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+header h1{
+    font-size:22px;
+}
+
+header small{
+    color:#777;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:30px 20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    border:1px solid #eee;
+    padding:20px;
+    border-radius:8px;
+}
+
+.card h3{
+    margin-bottom:15px;
+    border-bottom:1px solid #eee;
+    padding-bottom:10px;
+}
+
+.card p{
+    margin:8px 0;
+    color:#555;
+    line-height:1.6;
+}
+
+.status{
+    color:green;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#777;
+    border-top:1px solid #eee;
+    margin-top:30px;
+}
+
+.download-btn{
+    margin-top:10px;
+}
+
+.welcome{
+    margin-bottom:20px;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginPage">
+
+    <div class="login-box">
+
+        <div class="logo">
+            SOUNDARYA BEAUTY ACADEMY
+            <span>By Svapra.com</span>
+        </div>
+
+        <div class="subtitle">
+            Student Login Portal
+        </div>
+
+        <input type="text" id="studentId" placeholder="Student ID">
+
+        <input type="password" id="mobile" placeholder="Mobile Number">
+
+        <button onclick="login()">LOGIN</button>
+
+    </div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard">
+
+<header>
+
+<div>
+    <h1>SOUNDARYA BEAUTY ACADEMY</h1>
+    <small>By Svapra.com</small>
+</div>
+
+<div id="studentName"></div>
+
+</header>
+
+<div class="container">
+
+<div class="welcome">
+    <h2>Welcome, <span id="welcomeName"></span></h2>
+</div>
+
+<div class="grid">
+
+    <div class="card">
+        <h3>Profile Details</h3>
+
+        <p><b>Name:</b> <span id="name"></span></p>
+        <p><b>Student ID:</b> <span id="sid"></span></p>
+        <p><b>Mobile:</b> <span id="phone"></span></p>
+        <p><b>Start Date:</b> <span id="startDate"></span></p>
+        <p><b>Address:</b> <span id="address"></span></p>
+    </div>
+
+    <div class="card">
+        <h3>Course Details</h3>
+
+        <p><b>Course Name:</b> <span id="course"></span></p>
+        <p><b>Trainer:</b> Vandana Rathod Mam</p>
+    </div>
+
+    <div class="card">
+        <h3>Fees Management</h3>
+
+        <p><b>Total Fees:</b> ₹<span id="totalFees"></span></p>
+        <p><b>1st Installment:</b> <span id="firstInstallment"></span></p>
+        <p><b>2nd Installment:</b> Pending</p>
+        <p><b>Next Installment:</b> <span id="nextInstallment"></span></p>
+        <p><b>Remaining Balance:</b> ₹<span id="remaining"></span></p>
+    </div>
+
+    <div class="card">
+        <h3>Certificate</h3>
+
+        <p>
+            <b>Status:</b>
+            <span class="status">In Progress</span>
+        </p>
+
+        <button class="download-btn"
+        onclick="certificateMsg()">
+            Download Certificate
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>Academy Contact</h3>
+
+        <p>
+            <b>Vandana Mam</b><br>
+            9329445940
+        </p>
+
+        <p>
+            <b>Soundarya Parlour Barud</b><br>
+            9926840998
+        </p>
+
+        <p>
+            <b>Email</b><br>
+            soundaryastore@gmail.com
+        </p>
+    </div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Soundarya Beauty Academy | By Svapra.com
+</footer>
+
+</div>
+
+<script>
+
+const students = {
+
+    "SBP1001": {
+        pass: "9039540706",
+        name: "Muskan Dawane",
+        mobile: "9039540706",
+        startDate: "06-05-2026",
+        address: "Barud Tanda Dist Khargone",
+        course: "Full Parlour Course",
+        totalFees: 8000,
+        firstInstallment: "10-05-2026 | ₹3,000 (Online)",
+        nextInstallment: "10 June 2026",
+        remaining: 5000
+    },
+
+    "SBP1002": {
+        pass: "9926939255",
+        name: "Mamta Dawane",
+        mobile: "9926939255",
+        startDate: "06-05-2026",
+        address: "Barud Tanda Dist Khargone",
+        course: "Full Parlour Course",
+        totalFees: 8000,
+        firstInstallment: "10-05-2026 | ₹2,000 (Cash)",
+        nextInstallment: "10 June 2026",
+        remaining: 6000
+    }
+
+};
+
+function login(){
+
+    const id = document.getElementById("studentId").value.trim();
+    const pass = document.getElementById("mobile").value.trim();
+
+    if(students[id] && students[id].pass === pass){
+
+        const s = students[id];
+
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+
+        document.getElementById("studentName").innerText = s.name;
+        document.getElementById("welcomeName").innerText = s.name;
+
+        document.getElementById("name").innerText = s.name;
+        document.getElementById("sid").innerText = id;
+        document.getElementById("phone").innerText = s.mobile;
+        document.getElementById("startDate").innerText = s.startDate;
+        document.getElementById("address").innerText = s.address;
+        document.getElementById("course").innerText = s.course;
+        document.getElementById("totalFees").innerText = s.totalFees;
+        document.getElementById("firstInstallment").innerText = s.firstInstallment;
+        document.getElementById("nextInstallment").innerText = s.nextInstallment;
+        document.getElementById("remaining").innerText = s.remaining;
+
+    }else{
+
+        alert("Invalid Student ID or Mobile Number");
+
+    }
+
+}
+
+function certificateMsg(){
+
+    alert(
+        "Course Complete Karne Ke Baad Hi Certificate Generate Hoga"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
